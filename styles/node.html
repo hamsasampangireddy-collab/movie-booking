@@ -1,0 +1,61 @@
+<!DocumentType html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form Validation</title>
+  </head>
+  <style>
+    .formerror,.phonen {
+      font-size: 10px;
+      font-family:
+        "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+      color: brown;
+    }
+    #phone_number{
+      width: 150px;
+      height: 20px;
+    }
+  </style>
+  <body>
+    <form id="myForm">
+      <input type="text" id="username" /><br />
+      <span id="usernameError" class="formerror"></span><br />
+      <input type="number" id="phone_number">
+      <span id="numberInvalid" class="phonen"></span>
+     
+       <br>
+      <button type="submit">Submit</button>
+ 
+    </form>
+
+    <script>
+      const form = document.getElementById("myForm");
+      const username = document.getElementById("username");
+      const usernameError = document.getElementById("usernameError");
+      const phoneNumber=document.getElementById("phone_number")
+      const phone_number=document.getElementById("numberInvalid")
+
+      form.addEventListener("submit", function (event) {
+        let uname = username.value;
+        uname = uname.trim();
+        if (uname == "" ) {
+          usernameError.textContent = "Username is required!";
+          event.preventDefault();
+        }
+        
+          let number=phone_number.value;
+          if ( len(number)== 10) {
+            numberInvalid.textContent="invalid number!";
+            event.preventDefault();
+          }
+        else if (uname.length < 3) {
+          usernameError.textContent = "Username should be more than 3 chars";
+          event.preventDefault();
+        }
+      
+        
+      });
+    </script>
+  </body>
+</html>

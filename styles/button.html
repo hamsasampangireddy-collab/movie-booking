@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+    button{
+        height:50px;
+        width: 200px;
+    }
+</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button id="plus">0</button>
+    <button id="inc" onclick="ram()">+</button>
+    <button id ="dic" onclick="()">-</button>
+    <script>
+  let plus = document.getElementById('plus')
+let inc = document.getElementById('inc')
+let dic = document.getElementById('dic')
+
+function ram(){
+   plus.textContent=parseInt(plus.textContent)-1
+}
+    </script>
+    
+</body>
+</html>

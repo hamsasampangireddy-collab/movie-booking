@@ -15,55 +15,47 @@
       width: 90%;
   }
 
-  nav {
-      height: 70px;
-      background: black navy;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 50px;
-      color: white;
-      width: 100%;
-  }
-
-  .logo {
-      font-size: 28px;
-      font-weight: bold;
-      color: #ff1681;
-      display: flex;
-      width: 500px;
-  }
-
-  .nav-links {
-      display: flex;
-      
-      gap: 10px;
-      width: 90%;
-      justify-content: end;
-
-
-  }
-
-  .nav-links a {
-      color: #ff1681;
-      text-decoration: none;
-      padding: 10px 5px;
-      margin-left: 10%;
-      justify-content: end;
-  }
+nav {
+  height: 70px;
+  display: flex;
+  justify-content: space-between;
 
  
+}
 
-  .movie-section {
-      display: grid;
-      grid-template-columns: 120px 1fr 300px;
-      gap: 20px;
-      align-items: start;
-  }
+.logo {
+  display: flex;
+  font-size: 28px;
+  font-weight: bold;
+  color: #ff1681;
+
+  width:500px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 90%;
+  justify-content: end;
+ 
+
+}
+
+.nav-links a {
+  color:#ff1681;
+  text-decoration: none;
+  padding: 10px 5px;
+  margin-left: 10%;
+  justify-content: end;
+}
+
+
 
   .movie-title {
       font-size: 32px;
       margin: 0;
+      text-align: center;
   }
 
   .summary-heading {
@@ -73,14 +65,21 @@
 
   .summary {
       margin: 45px 0 0;
-      line-height: 1.35;
+      line-height: 1.50;
       text-align: justify;
+  }
+     .movie-section {
+      display: grid;
+      grid-template-columns: 120px 1fr 300px;
+      gap: 20px;
+      align-items: start;
   }
 
   .main-actor {
       width: 100%;
-      margin: none;
+      margin: 8px;
       height: 200px;
+      margin-right: 10px;
 
   }
 
@@ -102,6 +101,7 @@
       font-size: 18px;
       font-weight: bold;
   }
+ 
 
   .actors {
 
@@ -109,7 +109,7 @@
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
       margin-top: 10px;
-      height: 100px;
+      height: 200px;
 
   }
 
@@ -138,6 +138,7 @@
       display: flex;
       justify-content: center;
       justify-items: center;
-      margin-top: 100px;
+      margin-top: 50px;
+      justify-content: space-evenly;
 
   }

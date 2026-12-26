@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Product Grid</title>
+    <style>
+    
+      #product-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+        padding: 20px;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .product-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 15px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        font-family: Arial, sans-serif;
+        background: #fff;
+      }
+
+      .product-card img {
+        width: 100%;
+        border-radius: 8px;
+      }
+
+      .price {
+        color: green;
+        font-size: 22px;
+        font-weight: bold;
+        margin: 8px 0;
+      }
+
+      .stock {
+        color: green;
+      }
+
+      .out-stock {
+        color: red;
+      }
+
+      button {
+        padding: 10px;
+        border: none;
+        border-radius: 6px;
+        background-color: #007bff;
+        color: white;
+        font-weight: bold;
+        cursor: pointer;
+      }
+
+      button:disabled {
+        background-color: #ccc;
+        cursor: not-allowed;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="product-container"></div>
+
+    <script>
+      let products = [
+        {
+          id: 101,
+          name: "Wireless Headphones",
+          price: 1999,
+          category: "Electronics",
+          rating: 4.5,
+          inStock: true,
+          image: "https://placehold.co/300x200?text=Headphones",
+        },
+        {
+          id: 102,
+          name: "Smart Watch",
+          price: 2499,
+          category: "Electronics",
+          rating: 4.2,
+          inStock: true,
+          image: "https://placehold.co/300x200?text=Smart+Watch",
+        },
+        {
+          id: 103,
+          name: "Running Shoes",
+          price: 1799,
+          category: "Fashion",
+          rating: 4.7,
+          inStock: false,
+          image: "https://placehold.co/300x200?text=Shoes",
+        },
+        {
+          id: 104,
+          name: "Backpack",
+          price: 999,
+          category: "Accessories",
+          rating: 4.0,
+          inStock: true,
+          image: "https://placehold.co/300x200?text=Backpack",
+        },
+        {
+          id: 105,
+          name: "Bluetooth Speaker",
+          price: 1499,
+          category: "Electronics",
+          rating: 4.3,
+          inStock: false,
+          image: "https://placehold.co/300x200?text=Speaker",
+        },
+      ];
+
+  products.forEach((product) => { container.innerHTML += `
+    <div class="product-card">
+      <img src="${product.image}" alt="${product.name}">
+      <h2>${product.name}</h2>
+      <p>Category: ${product.category}</p>
+      <p class="price">₹${product.price}</p>
+      <p>Rating: ${product.rating} ⭐</p>
+      <p class="${product.inStock ? "stock" : "out-stock"}">
+        ${product.inStock ? "In Stock" : "Out of Stock"}
+      </p>
+      <button ${!product.inStock ? "disabled" : ""}>
+        Add to Cart
+      </button>
+    </div>
+  `
+});
+
+    </script>
+  </body>
+</html>
